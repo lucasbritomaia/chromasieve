@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChromaSieve — Local Chroma/Edge Alpha-Matting Background Remover &amp; Catalog Studio | Made by Lucas Brito Maia &amp; Lukie Labs</title>
+  <meta name="description" content="100% local Canvas chroma/luminance alpha-matting background remover with Sobel edge-feathering, spill suppression, touch-up brush, and 1:1 / 4:5 e-commerce catalog backdrops. Made by Lucas Brito Maia &amp; Lukie Labs." />
+  <meta name="author" content="Lucas Brito Maia &amp; Lukie Labs" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+</head>
+<body>
+  <header class="ll-topbar">
+    <div class="ll-brand">
+      <img src="./assets/icon.svg" alt="ChromaSieve Logo" width="28" height="28" style="border-radius:6px;" />
+      <a class="ll-hub-link" id="hub-back-link" href="../index.html">← Lukie Labs Hub</a>
+      <span class="ll-proj-id">#006 // SNAPCLEAN BG</span>
+    </div>
+    <div class="ll-author-tag">
+      <span>Made by <strong>Lucas Brito Maia &amp; Lukie Labs</strong></span>
+      <span>•</span>
+      <a id="topbar-lukie-link" href="https://lukie.com.br" target="_blank" rel="noopener noreferrer">lukie.com.br</a>
+      <span>•</span>
+      <a id="topbar-linkedin-link" href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="ll-shell">
+    <section class="ll-hero" aria-labelledby="app-main-title">
+      <div>
+        <h1 id="app-main-title">ChromaSieve Studio</h1>
+        <p class="ll-hero-sub">
+          Client-side multi-corner chroma &amp; luminance alpha-matting engine with Sobel edge-feathering, color spill suppression, touch-up brush, and instant 1:1 / 4:5 e-commerce studio backdrops.
+        </p>
+      </div>
+      <div class="ll-telemetry-strip">
+        <div class="ll-readout">SOURCE <span class="val" id="readout-dimensions">900×900</span></div>
+        <div class="ll-readout">CENTROIDS <span class="val" id="readout-centroids">4 SAMPLES</span></div>
+        <div class="ll-readout">COMPUTE <span class="val" id="readout-latency">14 ms</span></div>
+      </div>
+    </section>
+
+    <div class="sc-workbench">
+      <div class="sc-main-col">
+        <!-- Main Stage Panel -->
+        <section class="ll-panel" aria-label="Alpha-Matting Studio Stage">
+          <div class="ll-panel-head">
+            <h2 class="ll-panel-title">Product Cutout &amp; Catalog Stage</h2>
+            <div class="sc-toolbar">
+              <div class="sc-btn-group">
+                <input type="file" id="file-upload-input" class="sc-file-input" accept="image/png,image/jpeg,image/webp" />
+                <button type="button" class="ll-btn ll-btn-primary" id="btn-upload-photo">
+                  Upload Product / Portrait
+                </button>
+                <button type="button" class="ll-btn sc-btn-selected" id="btn-demo-watch">
+                  Demo: Titanium Watch
+                </button>
+                <button type="button" class="ll-btn" id="btn-demo-sneaker">
+                  Demo: Aero Sneaker
+                </button>
+                <button type="button" class="ll-btn" id="btn-demo-mug">
+                  Demo: Ceramic Dev Mug
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ll-panel-body">
+            <div class="sc-stage-box" id="drop-zone">
+              <canvas id="catalog-canvas" width="900" height="900" aria-label="Extracted Product Catalog Canvas"></canvas>
+              <div class="sc-stage-overlay">
+                <span class="sc-chip" id="stage-tool-hint">MAGIC WAND ACTIVE • CLICK ANY BACKGROUND SHADE ON IMAGE TO SAMPLE</span>
+                <span class="sc-chip" id="stage-export-spec">OUTPUT: 1080×1080 PNG</span>
+              </div>
+            </div>
+
+            <div class="sc-bottom-bar">
+              <div class="sc-compare-wrap">
+                <label for="input-split-compare">BEFORE / AFTER LOUPE</label>
+                <input type="range" class="sc-range" id="input-split-compare" min="0" max="100" value="0" />
+                <span class="ll-tag ll-tag-cyan" id="val-split-compare">100% Cutout</span>
+              </div>
+
+              <div class="sc-btn-group">
+                <button type="button" class="ll-btn" id="btn-auto-resample">
+                  Re-Sample 4 Corners
+                </button>
+                <button type="button" class="ll-btn ll-btn-emerald" id="btn-download-png">
+                  Download Full-Res .png
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sampled Background Color Model Bar -->
+        <section class="ll-panel" aria-label="Sampled Background Color Model">
+          <div class="ll-panel-head">
+            <h2 class="ll-panel-title">Sampled Background Chroma Centroids (4-Corner + Magic Wand Picks)</h2>
+            <button type="button" class="ll-btn" id="btn-clear-wand">Reset to 4-Corner Auto</button>
+          </div>
+          <div class="ll-panel-body">
+            <div class="sc-swatch-row" id="centroid-swatch-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Matting & Studio Backdrop Rack -->
+      <aside class="sc-inspector" aria-label="Alpha Matting and Studio Backdrop Controls">
+        <section class="ll-panel">
+          <div class="ll-panel-head">
+            <h2 class="ll-panel-title">Alpha-Matting &amp; Touch-Up Engine</h2>
+          </div>
+          <div class="ll-panel-body">
+            <!-- Canvas Pointer Tool Mode -->
+            <div class="sc-section">
+              <span class="ll-label">Canvas Interaction Tool</span>
+              <div class="sc-tool-grid" role="group" aria-label="Canvas Tool Selector">
+                <button type="button" class="sc-tool-btn active" id="tool-wand" data-tool="wand">Magic Wand</button>
+                <button type="button" class="sc-tool-btn" id="tool-erase" data-tool="erase">Brush Erase</button>
+                <button type="button" class="sc-tool-btn" id="tool-restore" data-tool="restore">Brush Restore</button>
+              </div>
+
+              <div class="sc-slider-block">
+                <div class="sc-slider-label">
+                  <label for="input-brush-size">Touch-Up Brush Diameter</label>
+                  <span id="val-brush-size">36 px</span>
+                </div>
+                <input type="range" class="sc-range" id="input-brush-size" min="8" max="96" step="2" value="36" />
+              </div>
+
+              <button type="button" class="ll-btn" id="btn-reset-brush">Reset Brush Touch-Up Mask</button>
+            </div>
+
+            <!-- Chroma / Sobel Matting Sliders -->
+            <div class="sc-section">
+              <div class="sc-slider-block">
+                <div class="sc-slider-label">
+                  <label for="input-tolerance">Chroma / Luminance Tolerance</label>
+                  <span id="val-tolerance">46</span>
+                </div>
+                <input type="range" class="sc-range" id="input-tolerance" min="8" max="135" step="1" value="46" />
+              </div>
+
+              <div class="sc-slider-block">
+                <div class="sc-slider-label">
+                  <label for="input-ramp-softness">Alpha Ramp Softness</label>
+                  <span id="val-ramp-softness">22</span>
+                </div>
+                <input type="range" class="sc-range" id="input-ramp-softness" min="4" max="65" step="1" value="22" />
+              </div>
+
+              <div class="sc-slider-block">
+                <div class="sc-slider-label">
+                  <label for="input-sobel-feather">Sobel Edge-Feather Smoothing</label>
+                  <span id="val-sobel-feather">2 px</span>
+                </div>
+                <input type="range" class="sc-range" id="input-sobel-feather" min="0" max="5" step="1" value="2" />
+              </div>
+
+              <div class="sc-slider-block">
+                <div class="sc-slider-label">
+                  <label for="input-spill">Color Spill Suppression</label>
+                  <span id="val-spill">70%</span>
+                </div>
+                <input type="range" class="sc-range" id="input-spill" min="0" max="100" step="5" value="70" />
+              </div>
+            </div>
+
+            <!-- E-Commerce Studio Backdrop & Aspect Ratio -->
+            <div class="sc-section">
+              <span class="ll-label">E-Commerce Catalog Aspect Ratio</span>
+              <div class="sc-ratio-row" role="group" aria-label="Catalog Aspect Ratio">
+                <button type="button" class="sc-tool-btn active" id="ratio-1x1" data-ratio="1:1">1:1 Square</button>
+                <button type="button" class="sc-tool-btn" id="ratio-4x5" data-ratio="4:5">4:5 Catalog</button>
+                <button type="button" class="sc-tool-btn" id="ratio-orig" data-ratio="orig">Original</button>
+              </div>
+
+              <span class="ll-label">Studio Backdrop Preset</span>
+              <div class="sc-backdrop-cards" role="group" aria-label="Studio Backdrop Switcher">
+                <button type="button" class="sc-bd-btn active" id="bd-checker" data-bd="checker">
+                  <span>Transparent Checker (Alpha PNG)</span>
+                  <span class="ll-tag ll-tag-cyan">RGBA</span>
+                </button>
+                <button type="button" class="sc-bd-btn" id="bd-white" data-bd="white">
+                  <span>Pure Studio White + Drop Shadow</span>
+                  <span class="ll-tag ll-tag-emerald">E-COM</span>
+                </button>
+                <button type="button" class="sc-bd-btn" id="bd-obsidian" data-bd="obsidian">
+                  <span>Obsidian Titanium Showcase</span>
+                  <span class="ll-tag ll-tag-amber">LUXE</span>
+                </button>
+              </div>
+
+              <div class="sc-slider-block">
+                <div class="sc-slider-label">
+                  <label for="input-product-scale">Subject Framing Scale</label>
+                  <span id="val-product-scale">88%</span>
+                </div>
+                <input type="range" class="sc-range" id="input-product-scale" min="55" max="100" step="1" value="88" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ll-footer">
+    <div>
+      <strong>#006 ChromaSieve</strong> — Open-Source Local Alpha-Matting &amp; E-Commerce Catalog Studio.
+    </div>
+    <div>
+      Made by <strong>Lucas Brito Maia &amp; Lukie Labs</strong> •
+      <a id="footer-lukie-link" href="https://lukie.com.br" target="_blank" rel="noopener noreferrer">lukie.com.br</a> •
+      <a id="footer-linkedin-link" href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener noreferrer">linkedin.com/in/lucasbritomaia</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

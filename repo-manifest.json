@@ -1,0 +1,29 @@
+{
+  "project_number": "#006",
+  "repository_name": "chromasieve",
+  "display_name": "ChromaSieve",
+  "tagline": "Local Chroma/Edge Alpha-Matting Background Extractor & Catalog Studio",
+  "created_by": "Lucas Brito Maia & Lukie Labs",
+  "portfolio_url": "https://lukie.com.br",
+  "linkedin_url": "https://linkedin.com/in/lucasbritomaia",
+  "replaces_commercial_software": "Remove.bg ($29/mo) & PhotoRoom Pro ($19/mo)",
+  "category": "Privacy-First Document & Media Studio",
+  "tech_stack": [
+    "HTML5 Canvas ImageData",
+    "Euclidean Chroma Matting",
+    "Sobel Edge Feathering",
+    "Full-Res PNG Export",
+    "Vanilla CSS"
+  ],
+  "github_topics": [
+    "background-remover",
+    "image-processing",
+    "alpha-matting",
+    "ecommerce-tools",
+    "canvas",
+    "lukie-labs"
+  ],
+  "license": "MIT",
+  "entry_html": "index.html",
+  "test_command": "npm test"
+}

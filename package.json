@@ -1,0 +1,20 @@
+{
+  "name": "@lukie-labs/chromasieve",
+  "version": "1.0.0",
+  "description": "ChromaSieve \u2014 Local Chroma/Edge Alpha-Matting Background Extractor & Catalog Studio. Created by Lucas Brito Maia & Lukie Labs.",
+  "author": "Lucas Brito Maia & Lukie Labs <https://lukie.com.br>",
+  "license": "MIT",
+  "homepage": "https://lukie.com.br/tools/chromasieve",
+  "keywords": [
+    "background-remover",
+    "image-processing",
+    "alpha-matting",
+    "ecommerce-tools",
+    "canvas",
+    "lukie-labs"
+  ],
+  "scripts": {
+    "test": "node --test tests/test_suite.mjs",
+    "start": "python3 -m http.server 8006"
+  }
+}
